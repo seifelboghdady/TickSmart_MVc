@@ -1,0 +1,46 @@
+@model List<Event>
+
+@using asp_project.Models
+
+<section class="events-section">
+
+    <div class="container">
+
+        <div class="section-header">
+            <h2>Events</h2>
+        </div>
+
+        <div class="events-grid">
+
+            @foreach(var item in Model)
+            {
+                <div class="event-card">
+
+                    <img src="@item.ImageUrl" alt="event">
+
+                    <div class="event-info">
+
+                        <h3>
+                            @item.Title
+                        </h3>
+
+                        <p>
+                            $@item.Price
+                        </p>
+
+                        <div class="event-footer">
+                            <button>
+                                Book Now
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</section>

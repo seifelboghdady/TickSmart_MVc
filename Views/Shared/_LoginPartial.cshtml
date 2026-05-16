@@ -1,0 +1,32 @@
+@if (User.Identity != null && User.Identity.IsAuthenticated)
+{
+    <div class="user-menu">
+
+        <div class="user-avatar">
+            @User.Identity.Name![0]
+        </div>
+
+        <span class="username">
+            @User.Identity.Name
+        </span>
+
+        <a asp-controller="Account" asp-action="Logout" class="logout-btn">
+            Logout
+        </a>
+
+    </div>
+}
+else
+{
+    <div class="auth-links">
+
+        <a asp-controller="Account" asp-action="Login">
+            Login
+        </a>
+
+        <a asp-controller="Account" asp-action="Register">
+            Register
+        </a>
+
+    </div>
+}
